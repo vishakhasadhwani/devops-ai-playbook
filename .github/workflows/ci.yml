@@ -42,9 +42,9 @@ jobs:
       - name: Build Docker Image
         run: |
           if [ "${{ matrix.service }}" == "frontend" ]; then
-            BUILD_PATH="projects/boutique-microservices/frontend"
+            BUILD_PATH="devops-aiops-project/projects/boutique-microservices/frontend"
           else
-            BUILD_PATH="projects/boutique-microservices/backend/services/${{ matrix.service }}"
+            BUILD_PATH="devops-aiops-project/projects/boutique-microservices/backend/services/${{ matrix.service }}"
           fi
 
           echo "Building from $BUILD_PATH"
@@ -79,17 +79,17 @@ jobs:
           REGION=${{ secrets.AWS_REGION }}
 
           for SERVICE in auth gateway orders order-service product-service user-service; do
-            MANIFEST="gitops/k8s/backend/${SERVICE}.yml"
+            MANIFEST="devops-aiops-project/gitops/k8s/backend/${SERVICE}.yml"
             sed -i "s|${ACCOUNT}.dkr.ecr.${REGION}.amazonaws.com/${SERVICE}:.*|${ACCOUNT}.dkr.ecr.${REGION}.amazonaws.com/${SERVICE}:${NEW_TAG}|g" $MANIFEST
           done
 
-          sed -i "s|${ACCOUNT}.dkr.ecr.${REGION}.amazonaws.com/frontend:.*|${ACCOUNT}.dkr.ecr.${REGION}.amazonaws.com/frontend:${NEW_TAG}|g" gitops/k8s/frontend/deployment.yml
+          sed -i "s|${ACCOUNT}.dkr.ecr.${REGION}.amazonaws.com/frontend:.*|${ACCOUNT}.dkr.ecr.${REGION}.amazonaws.com/frontend:${NEW_TAG}|g" devops-aiops-project/gitops/k8s/frontend/deployment.yml
 
       - name: Commit and push updated manifests
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@github.com"
-          git add gitops/k8s/
+          git add devops-aiops-project/gitops/k8s/
           git diff --staged --quiet || git commit -m "ci: update image tags to ${{ github.sha }}"
           git push
 

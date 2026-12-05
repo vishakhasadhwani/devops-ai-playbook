@@ -8,7 +8,7 @@ spec:
   source:
     repoURL: 'https://github.com/vishakhasadhwani/DevOps-Practice-Guide.git'
     targetRevision: main
-    path: gitops
+    path: devops-aiops-project/gitops
   destination:
     server: 'https://kubernetes.default.svc'
     namespace: boutique
