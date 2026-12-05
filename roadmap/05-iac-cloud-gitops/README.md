@@ -1,16 +1,16 @@
 # Lab 5: Infrastructure as Code, Cloud and GitOps
 
-← [Lab 4](../04-databases-and-storage/) · [Back to the roadmap](../../README.md#layer-5-infrastructure-as-code-cloud-and-gitops) · Next: [Lab 6 →](../06-containers-kubernetes-cicd/)
+Previous: [Lab 4](../04-databases-and-storage/) · [Roadmap](../../README.md#layer-5-infrastructure-as-code-cloud-and-gitops) · Next: [Lab 6](../06-containers-kubernetes-cicd/)
 
 **Goal.** Create real infrastructure from code, break it on purpose, and watch Terraform catch you.
 
-> 💸 Use your cloud's free tier, set a billing alert before you start, and `terraform destroy` at the end of every session.
+> **Cost.** Use your provider's free tier, set a billing alert before you start, and run `terraform destroy` at the end of every session.
 
 ---
 
-## Lab 5.1: Terraform without a cloud account
+## Lab 5.1: Terraform with a local provider
 
-Start locally so mistakes cost nothing:
+A local provider lets you learn the workflow without a cloud account:
 
 ```hcl
 # main.tf
@@ -37,7 +37,7 @@ terraform apply
 cat note.txt
 ```
 
-## Lab 5.2: Make drift happen
+## Lab 5.2: Create drift
 
 ```bash
 echo "someone edited this by hand" > note.txt
@@ -57,11 +57,11 @@ In the cloud you picked, write Terraform for one small VM (or a storage bucket i
 3. `plan` again and read the drift.
 4. `destroy` it.
 
-Need a guide? [60DaysToCloud](https://github.com/vishakhasadhwani/60DaysToCloud) walks through the cloud basics week by week.
+[60DaysToCloud](https://github.com/vishakhasadhwani/60DaysToCloud) walks through the cloud basics week by week.
 
 ## Lab 5.4: Make it a module
 
-Move your VM code into `modules/vm/` with `variables.tf` and `outputs.tf`, and call it twice from `main.tf` with different names. You just did what every platform team does.
+Move your VM code into `modules/vm/` with `variables.tf` and `outputs.tf`, and call it twice from `main.tf` with different names. This is how platform teams package reusable infrastructure.
 
 ## Lab 5.5: Find the GPUs
 

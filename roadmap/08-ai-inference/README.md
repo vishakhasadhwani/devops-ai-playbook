@@ -1,6 +1,6 @@
 # Lab 8: AI Infrastructure and Inference
 
-← [Lab 7](../07-security/) · [Back to the roadmap](../../README.md#layer-8-ai-infrastructure-and-inference) · Next: [Lab 9 →](../09-observability/)
+Previous: [Lab 7](../07-security/) · [Roadmap](../../README.md#layer-8-ai-infrastructure-and-inference) · Next: [Lab 9](../09-observability/)
 
 **Goal.** Serve a model on your own laptop, talk to it like an API, and connect what you see to prefill, decode and the KV cache.
 
@@ -16,7 +16,7 @@ ollama run llama3.2:1b "Explain Kubernetes in one sentence."
 ollama ps            # what's loaded, and on CPU or GPU?
 ```
 
-## Lab 8.2: It's just an API
+## Lab 8.2: Call the model over HTTP
 
 Ollama serves an HTTP API on port 11434, including an OpenAI-compatible endpoint:
 
@@ -26,9 +26,9 @@ curl http://localhost:11434/v1/chat/completions \
   -d '{"model": "llama3.2:1b", "messages": [{"role": "user", "content": "What is a KV cache?"}]}'
 ```
 
-Everything from Layers 3, 6 and 9 applies now: this is a service with a port, a request, a response and a latency.
+From here the model is a service like any other, with a port, a request, a response and a latency, so Layers 3, 6 and 9 all apply.
 
-## Lab 8.3: Feel prefill vs decode
+## Lab 8.3: Measure prefill and decode
 
 ```bash
 # short prompt, long answer: mostly decode
@@ -63,11 +63,11 @@ Every week, for 30 minutes:
 2. Open one and read the description and the diff.
 3. Write one line in your notes: what changed and why it matters.
 
-Click **Watch → Custom → Releases** on the repo so you see every release.
+On the repository page, choose **Watch**, then **Custom**, then **Releases**, to be notified of each release.
 
-## Lab 8.6: Next level
+## Lab 8.6: Further work
 
-When you can explain everything above, move to the [DevOps + LLM project with Docker, Kubernetes and vLLM](https://www.youtube.com/watch?v=cm2tZm8lGSg). For a 10-week deep dive into serving, benchmarking and optimizing one inference service, follow [Time to First Token](https://github.com/patchy631/time-to-first-token).
+Once the steps above are clear, continue with the [DevOps + LLM project with Docker, Kubernetes and vLLM](https://www.youtube.com/watch?v=cm2tZm8lGSg). For a 10-week deep dive into serving, benchmarking and optimizing one inference service, follow [Time to First Token](https://github.com/patchy631/time-to-first-token).
 
 ---
 

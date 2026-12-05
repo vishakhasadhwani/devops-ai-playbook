@@ -1,6 +1,6 @@
 # Lab 7: Security
 
-← [Lab 6](../06-containers-kubernetes-cicd/) · [Back to the roadmap](../../README.md#layer-7-security) · Next: [Lab 8 →](../08-ai-inference/)
+Previous: [Lab 6](../06-containers-kubernetes-cicd/) · [Roadmap](../../README.md#layer-7-security) · Next: [Lab 8](../08-ai-inference/)
 
 **Goal.** Harden the cluster you built in Layer 6, using the practices you'll use every day.
 
@@ -76,15 +76,15 @@ kubectl get secret db-pass -n team-a -o yaml
 echo 'c3VwZXJzZWNyZXQ=' | base64 -d
 ```
 
-Base64 is not encryption. Answer: who in your cluster can read this? What would you use instead in production?
+Base64 is an encoding, not encryption. Answer: who in your cluster can read this? What would you use instead in production?
 
 ## Lab 7.6: Admission control
 
 Install [OPA Gatekeeper](https://open-policy-agent.github.io/gatekeeper/website/docs/install) and apply a policy that rejects any pod without `runAsNonRoot: true`. Try to deploy a root container and read the rejection.
 
-## Lab 7.7: Play the attacker
+## Lab 7.7: Exploit a misconfigured environment
 
-Pick one and finish it: [The Big IAM Challenge](https://bigiamchallenge.com/), [EKS Cluster Games](https://eksclustergames.com/), or [Kubernetes Goat](https://madhuakula.com/kubernetes-goat/). Write down every misconfiguration you exploited and the one-line fix for each.
+Complete one of [The Big IAM Challenge](https://bigiamchallenge.com/), [EKS Cluster Games](https://eksclustergames.com/), or [Kubernetes Goat](https://madhuakula.com/kubernetes-goat/). Write down every misconfiguration you exploited and the one-line fix for each.
 
 ---
 

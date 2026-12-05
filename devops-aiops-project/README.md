@@ -2,9 +2,9 @@
 
 > A full end-to-end DevOps project with AIOps integration — so you can connect the dots between how AI is helping automate DevOps tasks today.
 
-← Back to the [DevOps + AI Infrastructure Roadmap](../README.md)
+Part of the [DevOps and AI Infrastructure Roadmap](../README.md).
 
-> **Heads up:** every path in this project's docs (`projects/...`, `gitops/...`, `docs/...`) is relative to this folder. Run `cd devops-aiops-project` after cloning and the commands work as written. The CI pipeline still lives at the repo root in `.github/workflows/ci.yml`, as GitHub requires.
+> **Paths.** Every path in this project's docs (`projects/...`, `gitops/...`, `docs/...`) is relative to this folder. Run `cd devops-aiops-project` after cloning and the commands work as written. The CI pipeline still lives at the repo root in `.github/workflows/ci.yml`, as GitHub requires.
 
 ### Watch the series
 

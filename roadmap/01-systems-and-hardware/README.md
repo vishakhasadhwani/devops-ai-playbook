@@ -1,6 +1,6 @@
 # Lab 1: Systems and Hardware
 
-← [Back to the roadmap](../../README.md#layer-1-systems-and-hardware) · Next: [Lab 2 →](../02-programming-languages/)
+[Roadmap](../../README.md#layer-1-systems-and-hardware) · Next: [Lab 2](../02-programming-languages/)
 
 **Goal.** Use your own laptop to see processes, scheduling, memory and permissions in action, and find out what your hardware actually is.
 
@@ -8,7 +8,7 @@ You need: a terminal (macOS Terminal, Linux shell, or WSL on Windows).
 
 ---
 
-## Lab 1.1: What's running right now?
+## Lab 1.1: Running processes
 
 Open 15 Chrome tabs, start a video, then:
 
@@ -18,14 +18,14 @@ htop           # nicer, if installed (brew install htop / sudo apt install htop)
 ps aux | head -20
 ```
 
-On macOS also open **Activity Monitor**. On Windows open **Task Manager → Details**.
+On macOS also open **Activity Monitor**. On Windows open **Task Manager**, Details tab.
 
 Write down:
 - The 3 processes using the most CPU.
 - The 3 processes using the most memory.
 - One process name you've never heard of. Look it up.
 
-## Lab 1.2: A process from birth to death
+## Lab 1.2: A process lifecycle
 
 ```bash
 sleep 300 &          # start a process in the background
@@ -67,7 +67,7 @@ nvidia-smi           # only if you have an NVIDIA GPU
 
 Answer: how many CPU cores do you have? How much RAM? Does your machine have a GPU, and is it separate from the CPU or built into the same chip?
 
-## Lab 1.5: Fill the disk (safely)
+## Lab 1.5: Fill the disk
 
 ```bash
 df -h .                                        # free space now
@@ -82,7 +82,7 @@ What do you think happens to a database or a logging service when this hits 100%
 
 ## Self-check
 
-If you can answer these without looking anything up, skip to the AI layer.
+If you can answer these without looking anything up, move on to the AI rows of this layer.
 
 1. What's the difference between a program and a process?
 2. What does the CPU scheduler decide?

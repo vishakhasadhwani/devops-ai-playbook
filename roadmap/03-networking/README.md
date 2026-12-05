@@ -1,12 +1,12 @@
 # Lab 3: Networking and the GPU Networking Stack
 
-← [Lab 2](../02-programming-languages/) · [Back to the roadmap](../../README.md#layer-3-networking-and-the-gpu-networking-stack) · Next: [Lab 4 →](../04-databases-and-storage/)
+Previous: [Lab 2](../02-programming-languages/) · [Roadmap](../../README.md#layer-3-networking-and-the-gpu-networking-stack) · Next: [Lab 4](../04-databases-and-storage/)
 
 **Goal.** Watch your own traffic: the hops, the DNS lookups, the handshake, the packets.
 
 ---
 
-## Lab 3.1: Who am I on the network?
+## Lab 3.1: Your addresses and routes
 
 ```bash
 # macOS
@@ -21,7 +21,7 @@ curl -s https://ifconfig.me ; echo   # your public IP
 
 Answer: why is your laptop's IP different from your public IP? What sits in between?
 
-## Lab 3.2: The hops
+## Lab 3.2: Trace the path
 
 ```bash
 ping -c 4 google.com
@@ -51,7 +51,7 @@ curl -I http://github.com                          # notice the redirect to HTTP
 
 Answer: which TLS version did the handshake use? What status code did the HTTP request get, and why?
 
-## Lab 3.5: Open the packets
+## Lab 3.5: Capture packets
 
 Install [Wireshark](https://www.wireshark.org/), start a capture on your Wi-Fi interface, and load a website.
 
@@ -69,19 +69,20 @@ docker logs web
 docker rm -f web
 ```
 
-You'll understand this one fully after Layer 6. For now: notice that nginx answered on port 8080 because you mapped it there.
+Containers are covered in Layer 6. For now, note that nginx answered on port 8080 because that port was mapped to the container.
 
 ## Lab 3.7: The GPU networking stack, on paper
 
-Draw this from memory after the reading:
+After the reading, fill in this table from memory:
 
-```
-GPU ⇄ GPU in the same server        → ?
-GPU ⇄ GPU across servers            → ?
-Server ⇄ server without the CPU     → ?   (runs over → InfiniBand or → ?)
-```
+| Connection | Technology |
+|---|---|
+| GPU to GPU in the same server | |
+| GPU to GPU across servers | |
+| Server to server without the CPU | |
+| The two fabrics that carry it | |
 
-(Answers: NVLink, NVLink Switch / the network fabric, RDMA, RoCE.)
+Answers: NVLink; NVLink Switch or the network fabric; RDMA; InfiniBand and RoCE.
 
 ---
 

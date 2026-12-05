@@ -1,6 +1,6 @@
 # Lab 6: Containers, Kubernetes, Slurm and CI/CD
 
-← [Lab 5](../05-iac-cloud-gitops/) · [Back to the roadmap](../../README.md#layer-6-containers-kubernetes-slurm-and-cicd) · Next: [Lab 7 →](../07-security/)
+Previous: [Lab 5](../05-iac-cloud-gitops/) · [Roadmap](../../README.md#layer-6-containers-kubernetes-slurm-and-cicd) · Next: [Lab 7](../07-security/)
 
 **Goal.** Containerize your Layer 2 script, run it on a local Kubernetes cluster, and ship it with a pipeline.
 
@@ -32,7 +32,7 @@ docker run --rm uptime-checker:v1
 
 Try a single-stage build with `python:3.12` and compare the image size.
 
-## Lab 6.2: A container is just a process
+## Lab 6.2: Containers as processes
 
 ```bash
 docker run -d --name sleeper alpine sleep 1000
@@ -42,9 +42,9 @@ docker run --rm --memory=50m alpine sh -c 'cat /sys/fs/cgroup/memory.max'   # a 
 docker rm -f sleeper
 ```
 
-This is Layer 1 again: namespaces decide what a process can **see**, cgroups decide what it can **use**.
+This connects to Layer 1: namespaces control what a process can see, and cgroups control what it can use.
 
-## Lab 6.3: A local cluster
+## Lab 6.3: A local cluster with kind
 
 ```bash
 kind create cluster --name lab
@@ -55,7 +55,7 @@ kubectl get pods -w
 kubectl logs deploy/checker
 ```
 
-If your script runs once and exits, you'll see `CrashLoopBackOff`. That's your first Kubernetes lesson: a Deployment expects a process that keeps running. Either add a loop (`while True: check(); time.sleep(300)`) and rebuild, or run it as a `CronJob` instead (`kubectl create cronjob checker --image=uptime-checker:v1 --schedule="*/5 * * * *"`).
+If your script runs once and exits, the pod enters `CrashLoopBackOff`, because a Deployment expects a long-running process. Either add a loop (`while True: check(); time.sleep(300)`) and rebuild, or run it as a `CronJob` instead (`kubectl create cronjob checker --image=uptime-checker:v1 --schedule="*/5 * * * *"`).
 
 ```bash
 kubectl scale deploy/checker --replicas=3
@@ -85,9 +85,9 @@ In your fork, add `.github/workflows/build.yml` that, on every push:
 
 Then pull that image into your kind cluster. For a complete real-world version, see the pipeline in [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml) used by the [DevOps + AIOps project](../../devops-aiops-project/).
 
-## Lab 6.6: GPUs in Kubernetes, without a GPU
+## Lab 6.6: GPU scheduling without a GPU
 
-You can't schedule a real GPU on kind, but you can read exactly how it would work:
+kind cannot schedule a real GPU, but it can show how the request is expressed and why it fails:
 
 ```yaml
 apiVersion: v1
@@ -111,7 +111,7 @@ kubectl describe pod gpu-test     # read the scheduling event
 
 It stays `Pending`. Answer: why? Which component would add `nvidia.com/gpu` to a node? (Device plugin, usually installed by the GPU Operator.)
 
-## Lab 6.7: Slurm vs Kubernetes, on paper
+## Lab 6.7: Slurm and Kubernetes compared
 
 | | Kubernetes | Slurm |
 |---|---|---|

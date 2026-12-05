@@ -1,12 +1,12 @@
 # Lab 9: Observability
 
-← [Lab 8](../08-ai-inference/) · [Back to the roadmap](../../README.md#layer-9-observability) · [Track your progress →](../../PROGRESS.md)
+Previous: [Lab 8](../08-ai-inference/) · [Roadmap](../../README.md#layer-9-observability) · Next: [Progress checklist](../../PROGRESS.md)
 
 **Goal.** Build a CPU and memory dashboard yourself, then learn what you'd watch on a GPU and on an inference server.
 
 ---
 
-## Lab 9.1: Prometheus and Grafana in five minutes
+## Lab 9.1: Prometheus and Grafana with Docker Compose
 
 Run this on a small cloud VM (or locally first):
 
@@ -49,7 +49,7 @@ Open Prometheus at `localhost:9090` and try:
 
 ## Lab 9.2: Build the dashboard
 
-In Grafana (`localhost:3000`, default login `admin` / `admin`): add Prometheus as a data source (`http://prometheus:9090`), then build two panels from the queries above. Generate load and watch it move:
+In Grafana (`localhost:3000`, default login `admin` / `admin`): add Prometheus as a data source (`http://prometheus:9090`), then build two panels from the queries above. Generate load and watch the panels change:
 
 ```bash
 docker run --rm -it alpine sh -c 'yes > /dev/null & yes > /dev/null & sleep 60'
@@ -62,7 +62,7 @@ For the uptime checker from Layer 2, write down:
 - One **log line** you'd want when it fails.
 - What a **trace** would show if it called three services in a row.
 
-## Lab 9.4: GPU metrics, on paper
+## Lab 9.4: GPU metrics from the DCGM exporter
 
 Read the [DCGM Exporter](https://github.com/NVIDIA/dcgm-exporter) README and find the metric names for:
 - GPU utilization
@@ -72,7 +72,7 @@ Read the [DCGM Exporter](https://github.com/NVIDIA/dcgm-exporter) README and fin
 
 Which one would you alert on first, and at what value?
 
-## Lab 9.5: Inference metrics, for real
+## Lab 9.5: Measure inference metrics
 
 Using Ollama from Lab 8, measure TTFT yourself:
 
@@ -81,13 +81,13 @@ time curl -s -N http://localhost:11434/api/generate \
   -d '{"model":"llama3.2:1b","prompt":"Count to 50.","stream":true}' | head -1
 ```
 
-That `head -1` stops at the first streamed token: you just measured time to first token. Run it twice. The first run also includes loading the model from disk (remember Lab 4.6), which is why cold starts matter in production. Now explain the difference between:
+`head -1` stops at the first streamed token, so the elapsed time is the time to first token. Run it twice. The first run also includes loading the model from disk (remember Lab 4.6), which is why cold starts matter in production. Now explain the difference between:
 - Time to first token (TTFT)
 - Time per output token (TPOT) / inter-token latency (ITL)
 - Throughput (tokens per second)
 - Requests per second
 
-## Lab 9.6: The full picture
+## Lab 9.6: Monitoring a real application
 
 Run the monitoring stage of the [DevOps + AIOps project](../../devops-aiops-project/): Prometheus, a ServiceMonitor and a Grafana dashboard for real microservices on Kubernetes.
 
@@ -105,4 +105,4 @@ Run the monitoring stage of the [DevOps + AIOps project](../../devops-aiops-proj
 
 ---
 
-🎉 **You've reached the end of the roadmap.** Go back to [PROGRESS.md](../../PROGRESS.md), tick the last box, and pick one open-source project to keep following.
+This is the last lab. Mark the remaining boxes in [PROGRESS.md](../../PROGRESS.md) and keep up the weekly review of the inference project you chose in Layer 8.

@@ -1,6 +1,6 @@
 # Lab 2: Programming Languages
 
-← [Lab 1](../01-systems-and-hardware/) · [Back to the roadmap](../../README.md#layer-2-programming-languages) · Next: [Lab 3 →](../03-networking/)
+Previous: [Lab 1](../01-systems-and-hardware/) · [Roadmap](../../README.md#layer-2-programming-languages) · Next: [Lab 3](../03-networking/)
 
 **Goal.** Write one useful automation script, structure it like a real Python service, then compare it with an AI agent's version.
 
@@ -37,7 +37,7 @@ crontab -e
 */5 * * * * /full/path/to/.venv/bin/python /full/path/to/check.py >> /tmp/check.log 2>&1
 ```
 
-## Lab 2.3: You vs the agent
+## Lab 2.3: Compare with an agent's version
 
 Ask an AI coding agent to write the same script from a one-line description. Then compare:
 
@@ -50,7 +50,7 @@ Ask an AI coding agent to write the same script from a one-line description. The
 | One thing it did better | | |
 | One thing it got wrong or over-engineered | | |
 
-The point isn't to win. It's to get good at reading code you didn't write.
+The comparison is practice in reviewing code you did not write, which is a growing share of the work.
 
 ## Lab 2.4: C and memory (optional, 20 minutes)
 
@@ -75,9 +75,9 @@ cc mem.c -o mem && ./mem
 
 Why are the two addresses so far apart? (Hint: stack vs heap.)
 
-## Lab 2.5: Your first CUDA thought (no GPU needed)
+## Lab 2.5: CUDA concepts without a GPU
 
-Open [GPU Puzzles](https://github.com/srush/GPU-Puzzles) in Colab and solve the first three puzzles. Notice how you stop thinking "loop over the array" and start thinking "one thread per element".
+Open [GPU Puzzles](https://github.com/srush/GPU-Puzzles) in Colab and solve the first three puzzles. Notice the shift from looping over an array to assigning one thread per element.
 
 ---
 
